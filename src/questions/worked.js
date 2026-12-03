@@ -20,7 +20,7 @@
 ["Margin $1,500 and a profit of $600",["Return on margin = profit ÷ margin deposited.","600 ÷ 1,500 = 0.40 = 40%."]],
 ["Long spread: buy Sep soybeans $8.67",["Sep leg (bought 8.67, now 8.72): +0.05.","Nov leg (sold 8.84, now 8.85): sold − bought = 8.84 − 8.85 = −0.01.","Net = +0.04 per bushel × 5,000 = $200 per spread.","× 3 = $600 gain."]],
 ["NQ at 21,000 ($20) vs ES at 6,000 ($50)",["NQ notional = 21,000 × $20 = $420,000.","ES notional = 6,000 × $50 = $300,000.","Ratio = 420,000 ÷ 300,000 = 1.4 ES per NQ."]],
-["July corn $2.65, financing 9.8%/yr",["Finance per month = 9.8% ÷ 12 = 0.817% × $2.65 ≈ 2.2¢.","Storage = 3.2¢ a month. Carry ≈ 2.2 + 3.2 = 5.4¢ a month.","July → September = 2 months ≈ 10.8¢, call it 11¢.","Full-carry September ≈ 2.65 + 0.11 = $2.76."]],
+["July corn $2.65, financing 9.8%/yr",["Finance per month = 9.8% ÷ 12 = 0.817% × $2.65 ≈ 2.16¢.","Storage = 3.2¢ a month. Carry ≈ 2.16 + 3.2 = 5.36¢ a month.","July → September = 2 months ≈ 10.7¢, call it 11¢.","Full-carry September ≈ 2.65 + 0.11 = $2.76."]],
 ["Gold short spread: sell Feb $2,010",["Feb leg (sold 2,010, now 2,000): sold − bought = +10.","Jun leg (bought 2,040, now 2,045): +5.","Net = +15 per oz × 100 oz = $1,500 gain."]],
 ["Corn bull spread: buy Mar 4.50",["Mar leg (bought 4.50, now 4.45): −0.05.","May leg (sold 4.62, now 4.64): sold − bought = −0.02.","Net = −0.07 × 5,000 = −$350 per spread × 2 = $700 loss."]],
 ["Nov 6.40 corn put, premium 14¾¢",["Put intrinsic = strike − futures = 6.40 − 6.26¼ = 13¾¢.","Time value = premium − intrinsic = 14¾ − 13¾ = 1¢."]],
