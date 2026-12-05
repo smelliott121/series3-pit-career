@@ -252,6 +252,11 @@ body{background:
 .st-more{background:#250d12;border-color:#7a2230}.st-more b{color:var(--red)}
 .foot{font:500 10px var(--mono);color:#4b5668;text-align:center;margin-top:30px;line-height:1.6}
 .hidden{display:none!important}
+/* calc gym */
+.crow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.crow:last-child{border:0}
+.cstar{font-size:20px;line-height:1;color:var(--mute);width:28px;flex:none}.cstar.on{color:var(--amber)}
+.ctitle{flex:1;text-align:left;font:600 14px var(--sans);display:flex;gap:8px;align-items:baseline}
+.cnum{font:700 11px var(--mono);color:var(--mute);min-width:18px}.cst{font:600 11px var(--mono);flex:none}
 /* exam-conditions mock */
 .flagb{font:700 11px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:4px 9px;letter-spacing:.06em}
 .flagb.on{color:#000;background:var(--amber);border-color:var(--amber)}
@@ -522,6 +527,7 @@ function home(){
    <button class="tile boss" onclick="startPro()"><span class="ic">${I.bolt}</span><span><h3>Pro Desk</h3><p>${Q.filter(q=>q.d===3).length} harder multi-step questions${S.proBest!=null?" &middot; best "+S.proBest+"%":""}</p></span></button>
    <button class="tile" onclick="flashMenu()"><span class="ic">${I.cards}</span><span><h3>Flashcards</h3><p>by exam area</p></span></button>
    <button class="tile" onclick="cheat()"><span class="ic">${I.book}</span><span><h3>Cheat Sheet</h3><p>the tricky bits</p></span></button>
+   <button class="tile boss" style="grid-column:1/-1" onclick="calcMenu()"><span class="ic">${I.bolt}</span><span><h3>Calc Gym</h3><p>all 28 exam calculations &middot; method, worked example, endless practice${calcWeakIds().length?" &middot; "+calcWeakIds().length+" marked weak":""}</p></span></button>
    <button class="tile" style="grid-column:1/-1" onclick="notesMenu()"><span class="ic">${I.book}</span><span><h3>Revision Notes</h3><p>all 9 exam areas &middot; key rules and worked methods</p></span></button>
   </div>`;
   h+=`<div class="foot">${Q.length} questions written from your Series 3 textbook.<br>Progress is saved in this browser only.</div>`;
@@ -990,6 +996,7 @@ function rateFlash(ok){const c=R.cards[R.i];
 }
 
 /*NOTES*/
+/*CALC*/
 
 /* ---------- exam countdown + daily drill ---------- */
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -1207,6 +1214,7 @@ function matchIntro(){modal(`<div class="lbl">Memory game</div><h2>Contract Matc
 /* ---------- keyboard ---------- */
 document.addEventListener("keydown",e=>{
   if(!R||$("#modal").classList.contains("show"))return;
+  if(R.mode==="calc"){if(R.answered==null){let i=-1;if(/^[1-4]$/.test(e.key))i=+e.key-1;else if(/^[a-d]$/i.test(e.key))i="abcd".indexOf(e.key.toLowerCase());const x=R.items[R.i];if(x&&i>=0&&i<x.opts.length)calcAns(i)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();calcNext()}return}
   if(R.mode==="flash"){if(e.key===" "||e.key==="Enter"){e.preventDefault();R.flip?rateFlash(1):flipFlash()}else if(R.flip&&/^[1-2]$/.test(e.key))rateFlash(e.key==="2"?1:0);return}
   if(R.mode==="mock"){if(R.answered===-1)return;const it=R.items[R.i];let i=-1;
     if(it.tf){if(/^[t1]$/i.test(e.key))i=0;if(/^[f2]$/i.test(e.key))i=1}else if(/^[1-4]$/.test(e.key))i=+e.key-1;else if(/^[a-d]$/i.test(e.key))i="abcd".indexOf(e.key.toLowerCase());
