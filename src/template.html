@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0e13">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Pit Career: Series 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -252,6 +255,8 @@ body{background:
 .st-more{background:#250d12;border-color:#7a2230}.st-more b{color:var(--red)}
 .foot{font:500 10px var(--mono);color:#4b5668;text-align:center;margin-top:30px;line-height:1.6}
 .hidden{display:none!important}
+.rvw{padding:10px 0;border-bottom:1px solid var(--line)}.rvw:last-child{border:0}
+.rvw-q{font:600 14px/1.4 var(--sans);color:var(--mute)}.rvw-a{font:700 15px/1.45 var(--sans);margin-top:4px}
 /* calc gym */
 .crow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.crow:last-child{border:0}
 .cstar{font-size:20px;line-height:1;color:var(--mute);width:28px;flex:none}.cstar.on{color:var(--amber)}
@@ -527,6 +532,7 @@ function home(){
    <button class="tile boss" onclick="startPro()"><span class="ic">${I.bolt}</span><span><h3>Pro Desk</h3><p>${Q.filter(q=>q.d===3).length} harder multi-step questions${S.proBest!=null?" &middot; best "+S.proBest+"%":""}</p></span></button>
    <button class="tile" onclick="flashMenu()"><span class="ic">${I.cards}</span><span><h3>Flashcards</h3><p>by exam area</p></span></button>
    <button class="tile" onclick="cheat()"><span class="ic">${I.book}</span><span><h3>Cheat Sheet</h3><p>the tricky bits</p></span></button>
+   <button class="tile boss" style="grid-column:1/-1;border-color:var(--red)" onclick="finalReview()"><span class="ic" style="background:var(--red);border-color:var(--red)">${I.fix}</span><span><h3 style="color:#ff8f9b">Where I'm going wrong</h3><p>from your ExamFX misses &middot; habits, brain dump, facts &middot; flashcards</p></span></button>
    <button class="tile boss" style="grid-column:1/-1" onclick="calcMenu()"><span class="ic">${I.bolt}</span><span><h3>Calc Gym</h3><p>all 28 exam calculations &middot; method, worked example, endless practice${calcWeakIds().length?" &middot; "+calcWeakIds().length+" marked weak":""}</p></span></button>
    <button class="tile" style="grid-column:1/-1" onclick="notesMenu()"><span class="ic">${I.book}</span><span><h3>Revision Notes</h3><p>all 9 exam areas &middot; key rules and worked methods</p></span></button>
   </div>`;
@@ -997,6 +1003,7 @@ function rateFlash(ok){const c=R.cards[R.i];
 
 /*NOTES*/
 /*CALC*/
+/*REVIEW*/
 
 /* ---------- exam countdown + daily drill ---------- */
 function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -1233,6 +1240,8 @@ document.addEventListener("keydown",e=>{
 });
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 home();
+// offline support (works after one online visit)
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
