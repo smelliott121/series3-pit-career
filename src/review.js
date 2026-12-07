@@ -84,3 +84,35 @@ function finalReview(){
    <div class="sect">5 · Calculations I fumbled</div><div class="card">${list(REVIEW.calcs)}</div>
    <div class="row" style="margin-top:12px"><button class="next ghost" onclick="home()">Floor</button><button class="next" onclick="calcMenu()">Calc Gym</button></div>`;
 }
+
+/* ---------- Exam Day: Tue 8 Dec, 8:30 ---------- */
+const EXAMDAY={
+ tonight:["ID and exam confirmation laid out","Route and travel time checked","Alarm set for 6:30","Revision away by 9pm","Water, not another beer","Bed early"],
+ morning:[["6:30","Up. Proper breakfast. No new material."],["7:00","Brain dump from memory on paper, 5 minutes. Then check it against the list below. Put it away."],["7:30","Leave. Aim to arrive by 8:00."],["8:15","Toilet. Three slow breaths. Phone away."],["8:30","Go."]],
+ evidence:[["Regs part","66% → 86% → 97% in a week"],["Random Final #1","86% (108 of 125)"],["Quick mocks tonight","4 out of 4 passed"],["Your misses","Slips and misreads, not gaps. Slowing down fixes them."]],
+ routine:[["1 · Last line first","Know what they're asking before you read the setup."],["2 · Who · what · qualifier","FCM/IB/AP/CPO/CTA? Buyer or writer? NOT / EXCEPT / ruled out?"],["3 · Say the answer","Gain or loss, the amount, per contract or total, BEFORE looking at the options."],["4 · Match exactly","Check the option matches your figure before you tap. Then move on."],["5 · Flag, don't stall","Over 2 minutes? Flag it and come back. Never leave a blank."]],
+ hooks:[["Afraid of prices rising?","BUY futures (long hedge). Afraid of a fall? SELL (short hedge)."],["Basis","Cash − futures. Short hedge wins when basis strengthens; long hedge when it weakens."],["Eurodollar / T-bill","1 bp = $25. T-bond futures 1/32 = $31.25; T-bond OPTIONS in 64ths."],["Intra-market vs inter-market","Intra = ONE exchange. Inter = two exchanges."],["Two prices in the question","Two calculations, then add."],["Buy stop","Above the market: closes a short in a rising market."],["Hedging short-term rates","Use Eurodollar / T-bill futures, not T-bonds."],["Foreign firm, dollar rising","Hedge in its OWN currency's futures: sell them."],["KYC: 'too risky'","TRUE: you can just tell them futures are too risky."],["Disclosure Document performance","At least QUARTERLY = TRUE."],["Call / put breakeven","Call = strike + premium. Put = strike − premium."],["CPO exemption","≤ $400,000 AND ≤ 15 participants."]],
+ nerves:[["Heart racing","Breathe in 4, hold 4, out 6. Three times. Then reread the question slowly."],["Blank on a question","Flag it and move on. The answer often turns up in a later question."],["Feeling behind","You've been finishing with 30+ minutes spare. You have time."],["One bad question","It's under 1% of the exam. Let it go."]]
+};
+function edCards(){return EXAMDAY.hooks.map(([f,b])=>({id:null,f:`<div class="lbl">Exam day hook</div><div class="fq">${esc(f)}</div>`,b:`<div class="fa" style="font-size:16px">${esc(b)}</div>`}))}
+function edTick(k){S.ed=S.ed||{};S.ed[k]=!S.ed[k];save();examDay()}
+function examDay(){
+  stopTimer();R=null;closeModal();
+  const y=window.scrollY,ed=S.ed||{};
+  const ex=new Date(2026,11,8,8,30),ms=ex-Date.now();
+  const cd=ms>0?(ms>864e5?Math.floor(ms/864e5)+"d "+Math.floor(ms%864e5/36e5)+"h":Math.floor(ms/36e5)+"h "+Math.floor(ms%36e5/6e4)+"m")+" to go":"Go and pass it.";
+  const list=(arr,col)=>arr.map(([f,b])=>`<div class="rvw"><div class="rvw-q">${esc(f)}</div><div class="rvw-a" style="color:${col||"var(--green)"}">${esc(b)}</div></div>`).join("");
+  $("#app").innerHTML=`<div class="hud"><button class="quit" onclick="home()">&#10005;</button><div class="brand" style="font-size:20px">Exam<em>Day</em></div><div></div></div>
+   <div class="card" style="text-align:center;border-color:var(--green)"><div class="lbl">Series 3 · Tuesday 8 December · 8:30</div><div style="font:800 28px var(--mono);color:var(--green);margin-top:6px">${cd}</div><div style="color:var(--mute);font-size:13px;margin-top:4px">70% in each part. You've been clearing it.</div></div>
+   <div class="sect">1 · Tonight</div><div class="card">${EXAMDAY.tonight.map((t,k)=>`<button class="toggle" onclick="edTick('t${k}')"><span style="${ed["t"+k]?"text-decoration:line-through;color:var(--mute)":""}">${esc(t)}</span><span class="${ed["t"+k]?"pos":""}" style="font-size:18px">${ed["t"+k]?"&#10003;":"&#9675;"}</span></button>`).join("")}</div>
+   <div class="sect">2 · The morning</div><div class="card"><table class="cs-t">${EXAMDAY.morning.map(([a,b])=>`<tr><td style="vertical-align:top;width:52px"><b>${esc(a)}</b></td><td style="text-align:left;font-family:var(--sans)">${esc(b)}</td></tr>`).join("")}</table></div>
+   <div class="sect">3 · Why you're ready</div><div class="card">${list(EXAMDAY.evidence)}</div>
+   <div class="sect">4 · Every question <span class="lbl">this stops the slips</span></div><div class="card">${list(EXAMDAY.routine,"var(--amber)")}</div>
+   <div class="sect">5 · Last-look hooks</div>
+   <button class="next" style="margin-top:0" onclick="R={mode:'flash',cards:shuffle(edCards()),i:0,knew:0,again:[],label:'Exam day hooks'};playFlash()">Flashcards: ${EXAMDAY.hooks.length} hooks</button>
+   <div class="card">${list(EXAMDAY.hooks)}</div>
+   <div class="sect">6 · Brain dump <span class="lbl">write it from memory first</span></div><div class="card"><table class="cs-t">${REVIEW.dump.map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${esc(b)}</b></td></tr>`).join("")}</table></div>
+   <div class="sect">7 · If the nerves hit</div><div class="card">${list(EXAMDAY.nerves,"var(--amber)")}</div>
+   <button class="next ghost" style="margin-top:12px" onclick="home()">Floor</button>`;
+  window.scrollTo(0,y);
+}
