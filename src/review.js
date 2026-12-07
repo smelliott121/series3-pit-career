@@ -3,7 +3,9 @@
 const REVIEW={
 habits:[
  ["Direction · Dollars · Total","Before looking at the options, say the full answer: gain or loss, the amount, and per contract or total. Then find that exact option. (Cost you 4 marks on Final #4.)"],
- ["Absolute word or specific number","Always, never, all, every, only, or an exact figure like 'monthly' or 'every six months': assume FALSE unless you can confirm every word."],
+ ["Absolute word or specific number","Always, never, all, every, only, or an exact figure like 'monthly' or 'every six months': be suspicious. But CHECK it against what you know: 'at least quarterly' (Disclosure Document performance) is TRUE."],
+ ["Split positions","Two prices = two calculations. 4 contracts at one price + 6 at another: work each part, then add. Don't multiply the whole lot by one move."],
+ ["'Ruled out' / 'NOT' / 'irrelevant'","Flip the question: find the ONE option that doesn't fit. Expecting a rise? Selling calls is the one that's ruled out."],
  ["Who · What · Qualifier","Pin down who (FCM, IB, AP, CPO, CTA; buyer or writer; long or short), the action, and EXCEPT/NOT/FIRST before reading the options."],
  ["Only change with a reason","Change an answer only if you can name the word or rule that makes it wrong. 'Feels off' is not a reason."],
  ["Pace","2½ hours for 120 questions = about 1¼ minutes each. Flag slow ones and come back. Never leave a blank."]
@@ -28,7 +30,10 @@ regs:[
  ["Block orders (Rule 2-10)","Customer and proprietary accounts CAN be combined and allocated after execution."],
  ["Clearing member and a correspondent firm","Must know the correspondent's positions, but NOT whether its customers are fully margined."],
  ["Risk vs potential profit","DIRECTLY related: more risk, more potential return."],
- ["Elastic in supply","Supply rises when the price rises. Read supply vs demand!"]
+ ["Elastic in supply","Supply rises when the price rises. Read supply vs demand!"],
+ ["IMM (International Monetary Market)","A division of the CME (Chicago Mercantile Exchange)."],
+ ["CME Globex regular hours","SUNDAY 5:00 p.m. CT to Friday 4:00 p.m. CT."],
+ ["Disclosure Document performance data (missed twice)","At least QUARTERLY = TRUE. Monthly = false."]
 ],
 markets:[
  ["Customer misses a margin call","The FCM MAY close out the position, but is NOT obliged to."],
@@ -44,14 +49,25 @@ markets:[
  ["Owns grain and will sell it","Short hedge: SELL futures. Sellers sell."],
  ["Long put exercised","Short futures AT THE STRIKE price. Exercise is always at the strike."],
  ["Assignment","On exercise, BOTH the buyer and the writer are assigned futures positions."],
- ["Long-term vs intermediate bonds","Long-term prices react MORE sharply to yield changes."]
+ ["Long-term vs intermediate bonds","Long-term prices react MORE sharply to yield changes."],
+ ["KYC: 'too risky' (missed twice)","TRUE: some customers need only be told futures are too risky and unsuitable for them."],
+ ["Intra-market vs inter-market (missed twice)","INTRA = within ONE exchange (same or different commodity). INTER = two exchanges. Think intrastate vs interstate."],
+ ["Block orders: allocation","Allocation is set beforehand on a list on file, NOT written on the order ticket. 'Order states the allocation' = FALSE."],
+ ["Buy stop","Sits ABOVE the market: closes out a SHORT in a RISING market."],
+ ["Exporter delivering soybeans at market price","Seller hedges by SELLING futures, against falling soybean prices."],
+ ["Why a hedge isn't full protection","The BASIS may change while the hedge is on. (Not 'all of the above'.)"],
+ ["Thinly traded markets","LITTLE speculation = MORE volatile. Speculators add liquidity and smooth prices."],
+ ["Short-term vs long-term rates","Hedge short rates (T-bills) with SHORT-term futures (Eurodollar/T-bill), not T-bonds. Expect yields to fall and plan to buy → BUY futures. GNMAs are long-term, so they correlate LEAST with 3-month T-bills."],
+ ["Foreign firm, dollar rising","Hedge in the FOREIGN currency's futures. French firm paying dollars, dollar rising → SELL French franc futures."]
 ],
 calcs:[
  ["Stock index hedge","Protecting a portfolio = SELL. Contracts = value ÷ (index × $ per point), round DOWN. $750,000 ÷ (401 × $250) = 7.48 → sell 7."],
  ["Spread result","Each leg sell − buy, then add. Decide gain or LOSS before choosing. Eurodollar spread: −0.10 + 0.07 = −3 bp × $25 × 12 = $900 LOSS."],
  ["T-bond spread","Work in 32nds: Sept −2 21/32, Dec +3 10/32 → +21/32 × $31.25 × 10 = $6,562.50 GAIN."],
  ["Multiple contracts and commissions","Per contract first, then × contracts, then − commission × contracts. OJ: 6.05¢ × 15,000 = $907.50 × 2 = $1,815 − $150 = $1,665."],
- ["Eurodollar outright","Bought 94.44, sold 94.14 = −30 bp × $25 = $750 loss. NOT $31.25 (that's the T-bond 32nd)."]
+ ["Eurodollar outright","Bought 94.44, sold 94.14 = −30 bp × $25 = $750 loss. NOT $31.25 (that's the T-bond 32nd)."],
+ ["% loss on margin","Price × % move = loss per unit, ÷ margin per unit. $2.25 × 4% = 9¢; 9¢ ÷ 12.5¢ margin = 72% loss."],
+ ["Split sale: live cattle","4 at −0.05¢ × 40,000 = −$80; 6 at −1.60¢ × 40,000 = −$3,840. Total −$3,920. Do BOTH parts."]
 ]};
 function reviewCards(){const c=[];["regs","markets","calcs"].forEach(k=>REVIEW[k].forEach(([f,b])=>c.push({id:null,f:`<div class="fq">${esc(f)}</div>`,b:`<div class="fa" style="font-size:16px">${esc(b)}</div>`})));
   REVIEW.dump.forEach(([f,b])=>c.push({id:null,f:`<div class="lbl">Brain dump</div><div class="fq">${esc(f)}</div>`,b:`<div class="fa">${esc(b)}</div>`}));return c}
