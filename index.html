@@ -1581,8 +1581,9 @@ function mockIntro(){
   ${S.curMock?`<button class="next" style="background:var(--green)" onclick="closeModal();resumeMock()">Resume mock: Q ${S.curMock.i+1}/${S.curMock.items.length}, ${fmtLeft(S.curMock.left)} left</button>`:""}
   <button class="next ${S.curMock?"ghost":""}" onclick="closeModal();newMockAsk(1)">Full exam: 120 Qs, 2h30</button>
   <button class="next ghost" onclick="closeModal();newMockAsk(.334)">Mini mock: 40 Qs, 50 min</button>
+  <button class="next ghost" onclick="closeModal();newMockAsk(.2)">Quick mock: 24 Qs, 30 min</button>
   ${hist.length?`<div class="lbl" style="margin:16px 0 6px;text-align:left">Past mocks</div>`+hist.map(h=>{const m=mockStats(h),k=S.mockHist.indexOf(h);
-    return `<button class="toggle" onclick="closeModal();mockRecap(${k})"><span>${new Date(h.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} &middot; ${h.scale===1?"Full":"Mini"}</span><span style="font-family:var(--mono);font-size:13px"><span class="${m.p1.pct>=70?"pos":"neg"}">P1 ${m.p1.pct}%</span> &middot; <span class="${m.p2.pct>=70?"pos":"neg"}">P2 ${m.p2.pct}%</span> &rsaquo;</span></button>`}).join(""):""}
+    return `<button class="toggle" onclick="closeModal();mockRecap(${k})"><span>${new Date(h.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} &middot; ${h.scale===1?"Full":h.scale<.3?"Quick":"Mini"}</span><span style="font-family:var(--mono);font-size:13px"><span class="${m.p1.pct>=70?"pos":"neg"}">P1 ${m.p1.pct}%</span> &middot; <span class="${m.p2.pct>=70?"pos":"neg"}">P2 ${m.p2.pct}%</span> &rsaquo;</span></button>`}).join(""):""}
   <button class="next ghost" onclick="closeModal()">Not today</button>`)}
 function newMockAsk(scale){
   if(S.curMock)return modal(`<h2>Start a new mock?</h2><p>Your paused mock will be thrown away.</p><button class="next" onclick="closeModal();S.curMock=null;save();startMock(${scale})">Start new</button><button class="next ghost" onclick="closeModal();resumeMock()">Resume the paused one</button>`);
@@ -1594,7 +1595,7 @@ function startMock(scale){
     let s1=counts.slice(0,8).reduce((a,b)=>a+b,0);counts[6]+=t1-s1;counts[8]=t2}
   AREAS.forEach((a,k)=>{pickFor(a.ch,counts[k],used).forEach(q=>{const it=makeItem(q,.2);it.area=a.id;it.part=a.p;it.chosen=null;it.flag=false;items.push(it)})});
   items=shuffle(items.filter(x=>x.part===1)).concat(shuffle(items.filter(x=>x.part===2)));
-  const mins=scale<1?50:150;
+  const mins=Math.round(150*scale);
   R={mode:"mock",items,i:0,end:Date.now()+mins*60000,scale};
   mockSave();mockRun();
 }
